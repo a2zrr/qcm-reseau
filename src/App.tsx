@@ -27,15 +27,13 @@ export default function App() {
   }, []);
 
   const route = routeFromHash(hash) ?? initial;
-  if (route === 'home') return (
-    <>
-      <HomeScreen />
-      <Analytics />
-    </>
-  );
   return (
     <>
-      <QuizApp key={route} quiz={getQuiz(route)} />
+      {route === 'home' ? (
+        <HomeScreen />
+      ) : (
+        <QuizApp key={route} quiz={getQuiz(route)} />
+      )}
       <Analytics />
     </>
   );
