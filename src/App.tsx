@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { QUIZZES, getQuiz, type QuizId } from './lib/quizzes';
 import { loadAttempt } from './lib/storage';
 import { HomeScreen } from './components/HomeScreen';
@@ -26,6 +27,16 @@ export default function App() {
   }, []);
 
   const route = routeFromHash(hash) ?? initial;
-  if (route === 'home') return <HomeScreen />;
-  return <QuizApp key={route} quiz={getQuiz(route)} />;
+  if (route === 'home') return (
+    <>
+      <HomeScreen />
+      <Analytics />
+    </>
+  );
+  return (
+    <>
+      <QuizApp key={route} quiz={getQuiz(route)} />
+      <Analytics />
+    </>
+  );
 }
